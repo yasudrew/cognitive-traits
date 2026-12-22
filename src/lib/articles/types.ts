@@ -19,6 +19,7 @@ type ArticleBase = {
   published: string;
   updated: string;
   blocks: readonly Block[];
+  sources?: readonly { label: string; url: string }[];
 };
 
 export type Article = ArticleBase & ({ topic: "guide"; typeId: null } | { topic: Exclude<ArticleTopic, "guide">; typeId: TypeId });

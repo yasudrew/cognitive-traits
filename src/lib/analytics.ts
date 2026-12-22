@@ -35,6 +35,7 @@ export type AnalyticsEvent =
   | { name: "quiz_progress"; answered: QuizMilestone; quiz_context: QuizContext }
   | { name: "quiz_complete"; top_type: TypeId; profile: string; consistency: number; quiz_context: QuizContext }
   | { name: "pair_invite_action"; action: "start" | "use_existing" }
+  | { name: "invite_cta_click"; action: "copy" | "details" }
   | { name: "share"; method: ShareMethod; context: ShareContext }
   | { name: "pair_view"; match: number; kind: string }
   | { name: "challenge_start" }
