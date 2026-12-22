@@ -34,6 +34,7 @@ export type AnalyticsEvent =
   | { name: "mini_experience_complete" }
   | { name: "mini_experience_quiz_click" }
   | { name: "practice_workbook_open"; context: "result" | "type_guide" }
+  | { name: "communication_tool_open" }
   | { name: "quiz_start"; quiz_context: QuizContext }
   | { name: "quiz_resume"; answered: number; quiz_context: QuizContext }
   | { name: "quiz_progress"; answered: QuizMilestone; quiz_context: QuizContext }
