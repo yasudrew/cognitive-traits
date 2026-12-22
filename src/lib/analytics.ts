@@ -3,7 +3,7 @@ import type { TypeId } from "./content";
 type Gtag = (...args: unknown[]) => void;
 
 /** どこからのシェアか（診断結果／相性診断への招待／相性の結果） */
-export type ShareContext = "result" | "invite" | "pair";
+export type ShareContext = "result" | "invite" | "pair" | "mini_experience";
 
 export type ShareMethod = "x" | "line" | "copy" | "native" | "image";
 
@@ -31,6 +31,8 @@ export type ResultSection = (typeof RESULT_SECTIONS)[number];
 /** 計測イベント。GA未設定・同意前でも呼んでよい（Consent Mode が送信を制御する） */
 export type AnalyticsEvent =
   | { name: "worksheet_open" }
+  | { name: "mini_experience_complete" }
+  | { name: "mini_experience_quiz_click" }
   | { name: "quiz_start"; quiz_context: QuizContext }
   | { name: "quiz_resume"; answered: number; quiz_context: QuizContext }
   | { name: "quiz_progress"; answered: QuizMilestone; quiz_context: QuizContext }

@@ -284,3 +284,39 @@ a{color:inherit}
 .article-note{background:#FFF6DC;border-radius:var(--r-md);padding:16px 20px;font-size:14px!important;margin-top:32px}
 .article-hero svg{flex-shrink:0}
 @media(max-width:767px){.article-hero svg{width:72px;height:72px}.article-hero h1{font-size:20px}}
+
+
+/* ═══ ミツケの1問ちがい体験 ═══ */
+.mini-home-teaser{display:flex;align-items:center;gap:16px;padding:24px;background:#F0F5EC;border:1px solid #B8D2CA;border-radius:var(--r-lg);margin-top:24px}
+.mini-home-teaser img,.mini-insight img{border-radius:50%;flex-shrink:0;max-width:24%;height:auto}
+.mini-home-teaser h2{font-size:19px;line-height:1.45}
+.mini-home-teaser p{font-size:14px;color:var(--sub);margin:8px 0 12px}
+.mini-home-teaser .secondary-btn{font-size:14px;padding:12px 16px;line-height:1.45;gap:8px}
+.mini-experience-page{padding:48px 0 0}
+.mini-hero{margin-bottom:24px;text-align:center}
+.mini-hero h1{font-size:clamp(24px,5vw,34px);line-height:1.4;margin-bottom:16px}
+.mini-hero p{color:var(--sub);line-height:1.8}
+.mini-options{display:grid;grid-template-columns:1fr;gap:12px}
+.mini-option{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:2px solid var(--border);border-radius:var(--r-lg);padding:16px;text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.mini-option:hover{border-color:#27756C}
+.mini-option[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft)}
+.mini-option strong{font-size:17px;line-height:1.45}
+.mini-map{display:block;width:100%;height:auto}
+.mini-steps{display:grid;gap:10px;margin:auto 0}
+.mini-step{display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.mini-step-num{display:inline-flex;align-items:center;justify-content:center;background:#F0F5EC;border:1px solid #B8D2CA;color:#134B46;border-radius:50%;width:26px;height:26px;flex-shrink:0;font-weight:700;font-size:14px}
+.mini-option-other{align-items:center;font-size:14px;font-weight:700;min-height:48px}
+.mini-insight{display:flex;align-items:flex-start;gap:12px;margin-top:24px;background:#F0F5EC;border-color:#B8D2CA}
+.mini-insight .section-title{margin-bottom:8px}
+.mini-insight p,.mini-full-cta p{font-size:14px;color:var(--sub)}
+.mini-insight p+p{margin-top:12px;font-weight:700}
+.mini-caveat{font-size:13px;color:var(--muted);margin:16px 0 24px}
+.mini-full-cta{text-align:center;background:var(--brand-soft)}
+.mini-full-cta p{margin-bottom:16px}
+.mini-full-cta .primary-btn{gap:8px;line-height:1.4}
+@media(min-width:600px){
+  .mini-options{grid-template-columns:1fr 1fr}
+  .mini-option-other{grid-column:1/-1}
+  .mini-home-teaser{justify-content:center}
+  .mini-home-teaser img{width:96px}
+}

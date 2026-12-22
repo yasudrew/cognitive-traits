@@ -60,3 +60,20 @@ test('custom events override private current URL and previous referrer', () => {
     assert.deepEqual(calls[0], ['event', 'quiz_start', { quiz_context: 'invite', page_location: 'https://example.com/quiz?utm_campaign=invite', page_referrer: 'https://example.com/' }]);
   } finally { delete globalThis.window; delete globalThis.document; }
 });
+
+test('mini experience completion and quiz CTA send no answer or personal data', () => {
+  const calls = [];
+  globalThis.window = { gtag: (...args) => calls.push(args) };
+  try {
+    track({ name: 'mini_experience_complete' });
+    track({ name: 'mini_experience_quiz_click' });
+    track({ name: 'share', method: 'copy', context: 'mini_experience' });
+    assert.deepEqual(calls, [
+      ['event', 'mini_experience_complete', {}],
+      ['event', 'mini_experience_quiz_click', {}],
+      ['event', 'share', { method: 'copy', context: 'mini_experience' }],
+    ]);
+    assert.equal(withShareUtm('https://example.com/mini-experience', 'copy', 'mini_experience'),
+      'https://example.com/mini-experience?utm_source=copy&utm_medium=share&utm_campaign=mini_experience');
+  } finally { delete globalThis.window; }
+});

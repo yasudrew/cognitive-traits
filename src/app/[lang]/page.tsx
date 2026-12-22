@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CategoryIcon, CharacterSVG } from "@/components/Illustrations";
 import { CATEGORIES, TYPE_IDS, TYPE_TAGLINE, UI, getType, type CategoryId } from "@/lib/content";
 import { isLang, localePath } from "@/lib/i18n";
 import { SITE_TEXT } from "@/lib/site-text";
+import { MINI_PATH, MINI_TEXT } from "@/lib/mini-experience";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -54,6 +56,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <div className="cat-sub">{c.sub}</div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="mini-home-teaser" aria-label={MINI_TEXT[lang].badge}>
+        <Image src="/mitsuke-avatar.svg" width={96} height={96} alt="" />
+        <div>
+          <h2>{MINI_TEXT[lang].homeTitle}</h2>
+          <p>{MINI_TEXT[lang].homeLead}</p>
+          <Link className="secondary-btn" href={localePath(lang, MINI_PATH)}>{MINI_TEXT[lang].homeCta} <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
