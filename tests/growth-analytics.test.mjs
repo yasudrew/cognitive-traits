@@ -77,3 +77,31 @@ test('mini experience completion and quiz CTA send no answer or personal data', 
       'https://example.com/mini-experience?utm_source=copy&utm_medium=share&utm_campaign=mini_experience');
   } finally { delete globalThis.window; }
 });
+
+test('classroom resource open events contain only event names', () => {
+  const calls = [];
+  globalThis.window = { gtag: (...args) => calls.push(args) };
+  try {
+    track({ name: 'worksheet_open' });
+    track({ name: 'classroom_slides_open' });
+    track({ name: 'classroom_qr_handout_open' });
+    assert.deepEqual(calls, [
+      ['event', 'worksheet_open', {}],
+      ['event', 'classroom_slides_open', {}],
+      ['event', 'classroom_qr_handout_open', {}],
+    ]);
+  } finally { delete globalThis.window; }
+});
+
+test('practice workbook opening sends only coarse context and no diagnostic or written answers', () => {
+  const calls = [];
+  globalThis.window = {
+    location: { href: 'https://example.com/r/2abcdefghijklmno?x=secret', origin: 'https://example.com' },
+    gtag: (...args) => calls.push(args),
+  };
+  globalThis.document = { referrer: 'https://example.com/pair/2abcdefghijklmno/2yyyyyyyyyyyyyyy' };
+  try {
+    track({ name: 'practice_workbook_open', context: 'result' });
+    assert.deepEqual(calls[0], ['event', 'practice_workbook_open', { context: 'result', page_location: 'https://example.com/r/[code]', page_referrer: 'https://example.com/pair/[a]/[b]' }]);
+  } finally { delete globalThis.window; delete globalThis.document; }
+});

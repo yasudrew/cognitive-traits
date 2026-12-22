@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>伝え方の翻訳室｜ミツケの実験室・認知特性診断</title>
+<meta name="description" content="同じ説明や指示を図解・手順・具体例・チェック表・話し言葉・短い区切りの6通りに整形する無料ツール。入力した文章を外部へ送信しません。">
+<style>
+:root{color-scheme:light;--bg:#fafaf7;--surface:white;--ink:#1a1a1a;--muted:#555;--border:#dcdcd6;--brand:#5b47c4;--soft:#eeebfa;--green:#16675f;--green-bg:#e5f2ed;--yellow:#fff4d1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;letter-spacing:.025em}
+main{max-width:1060px;margin:auto;padding:28px 20px 56px}p,h1,h2,h3{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #ffd43d}
+nav{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding-bottom:16px;border-bottom:1px solid var(--border)}
+nav .dot{height:12px;width:12px;display:block;background:var(--brand);border-radius:50%}.beta{margin-left:auto;font-size:12px;color:var(--muted);letter-spacing:.1em}
+.hero{padding:42px 0 30px}.eyebrow{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.14em;margin-bottom:10px}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.3;letter-spacing:-.035em;margin-bottom:16px}.hero p{max-width:700px;color:#333}.hero b{color:var(--brand)}
+.notice{display:flex;gap:9px;align-items:flex-start;padding:12px 15px;border:1px solid #b7d9cf;background:var(--green-bg);border-radius:12px;font-size:13px;color:#194f47;margin:0 0 25px}.notice strong{letter-spacing:0}.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;min-width:0}.step-heading{display:flex;gap:10px;align-items:center;font-size:20px;letter-spacing:0;margin-bottom:10px;line-height:1.3}.step-heading span{display:grid;place-items:center;background:var(--brand);color:white;width:28px;height:28px;border-radius:99px;font-size:13px;flex-shrink:0}.hint{color:var(--muted);font-size:13px;line-height:1.6}
+.sample-label{font-size:12px;font-weight:700;color:#555;margin:19px 0 7px}.sample-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}.pill{border:1px solid var(--border);background:var(--bg);border-radius:99px;padding:5px 11px;font-size:13px;color:#363636;min-height:36px}.pill:hover{border-color:var(--brand);color:var(--brand)}.pill[aria-pressed=true]{background:var(--soft);border-color:var(--brand);color:var(--brand);font-weight:700}
+.field{display:block;margin:16px 0 4px;font-size:13px;font-weight:700}.field small{font-weight:400;color:var(--muted);margin-left:5px}.input{display:block;width:100%;border:1px solid #949494;border-radius:8px;background:#fff;padding:11px 12px;color:var(--ink);outline:0;font-size:15px;line-height:1.6}.input:focus{border-color:var(--brand)}textarea.input{resize:vertical;min-height:72px}#steps{min-height:128px}
+.actions{display:flex;gap:10px;align-items:center;margin-top:24px}.primary{background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:10px;min-height:48px;flex:1;padding:12px 16px;font-weight:700}.primary:hover{background:#4935a8}.secondary{border:1px solid var(--border);border-radius:9px;background:#fff;min-height:44px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--brand)}.secondary:hover{border-color:var(--brand);background:var(--soft)}button:disabled{cursor:not-allowed;opacity:.5}
+.status{font-size:13px;color:var(--muted);min-height:1.7em;margin-top:9px}.status.error{color:#a13126;font-weight:700}
+.result-title{padding-bottom:14px;border-bottom:1px solid var(--border)}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:17px 0 14px;gap:7px}.tabs button{color:#414141;font-size:13px;line-height:1.4;min-height:48px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 5px}.tabs button:hover{border-color:var(--brand)}.tabs button[aria-selected=true]{background:var(--soft);color:var(--brand);font-weight:700;border-color:var(--brand)}.tabs button:disabled{opacity:.5}
+.empty{border:1px dashed #a8a8a1;border-radius:12px;padding:26px 16px;text-align:center;color:var(--muted);font-size:14px}.out{background:#f8f7fd;border:1px solid #dcd4fa;border-radius:12px;padding:20px;overflow-wrap:anywhere;white-space:normal;min-height:245px}.out h3{font-size:18px;margin-bottom:4px;color:#36277f}.out .format-desc{font-size:12px;color:#555;margin:0 0 17px}.out p,.out li,.out dd{white-space:pre-wrap;overflow-wrap:anywhere}.out ol,.out ul{padding-left:26px;margin:12px 0}.out li{margin:7px 0}.facts{margin:10px 0 0;display:grid;gap:9px}.facts div{background:white;padding:11px 14px;border:1px solid #dfdcf0;border-radius:9px}.facts dt{font-size:11px;color:#5143a0;font-weight:700;letter-spacing:.08em}.facts dd{margin:3px 0 0;font-size:15px}.flow{display:grid;gap:8px;margin:14px 0}.flow-card{display:flex;align-items:center;gap:12px;background:white;border:1px solid #dfdcf0;border-radius:9px;padding:12px}.flow-card b{display:grid;place-items:center;background:var(--soft);width:32px;height:32px;border-radius:50%;flex-shrink:0;color:var(--brand)}.flow-arrow{font-size:16px;color:#6153ab;text-align:center;line-height:1}.check-list{list-style:none;padding-left:0!important}.check-list li{padding-left:0;display:flex;align-items:flex-start;gap:8px}.check-list input{accent-color:var(--brand);width:18px;height:18px;margin-top:5px}.check-list label{flex:1}.sequential{font-size:15px}.bubble{background:white;border:1px solid #ddd9ee;border-radius:14px 14px 14px 3px;padding:13px;margin:10px 0;white-space:pre-wrap}.bubble span{display:block;color:#5143a0;font-size:11px;font-weight:700;margin-bottom:5px}.quote{padding:12px 15px;border-left:4px solid var(--brand);background:#fff;margin:12px 0}.rhythm{display:block;border-bottom:1px dashed #d3cde9;padding:10px 4px}.rhythm:last-child{border:0}.quote-missing{color:#555;font-size:13px}.conversation-tip{margin-top:15px;padding:13px 16px;border:1px solid #e7dca0;background:#fff9e5;color:#4e431b;border-radius:9px;font-size:13px;line-height:1.6}.jump-input{display:none}.result-actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:15px}.result-actions .status{margin:0}.small{font-size:12px;color:#555;line-height:1.65;margin-top:14px}
+footer{margin-top:28px;border-top:1px solid var(--border);padding-top:17px;color:#555;font-size:12px;line-height:1.65}
+@media(max-width:780px){main{padding:20px 15px 40px}.hero{padding:30px 0 24px}.grid{grid-template-columns:1fr;gap:16px}.panel{padding:18px}.out{min-height:200px}.tabs button{font-size:13px}.pill{min-height:44px}.jump-input{display:inline-flex;align-items:center;justify-content:center}.result-actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.pill,.tabs button,.primary,.secondary{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="ヘッダー"><span class="dot" aria-hidden="true"></span>ミツケの実験室<span class="beta">ベータ版 / 無料</span></nav>
+<header class="hero">
+<p class="eyebrow">ちがいを知る。伝え方が変わる。</p>
+<h1>伝え方の翻訳室</h1>
+<p>伝えたいことは同じでも、届きやすい表現は人によって違うかもしれません。<b>同じ指示を6つの見せ方で比べて</b>、相手に聞きながら試してみましょう。</p>
+</header>
+<aside class="notice"><span aria-hidden="true">🔒</span><span><strong>このページの中だけで処理します。</strong> 入力内容は外部へ送信せず、自動保存もしません。AIではなく、入力した項目を整形する試作ツールです。個人情報や機密情報は入力しないでください。</span></aside>
+<div class="grid">
+<section class="panel" aria-labelledby="input-title">
+<h2 id="input-title" class="step-heading"><span>1</span>伝えたい内容を書く</h2>
+<p class="hint">一文ずつに分けて入力すると、形式を変えても内容がずれにくくなります。</p>
+<p id="sample-label" class="sample-label">サンプルを試す</p>
+<div class="sample-row" role="group" aria-labelledby="sample-label">
+<button type="button" class="pill" data-case="school" aria-pressed="false">学校の提出物</button>
+<button type="button" class="pill" data-case="work" aria-pressed="false">仕事の資料作成</button>
+<button type="button" class="pill" data-case="home" aria-pressed="false">家庭の準備</button>
+</div>
+<form id="form" autocomplete="off" novalidate>
+<label class="field" for="goal">何をしてほしい？ <small>必須</small></label>
+<input class="input" id="goal" maxlength="120" required placeholder="例：社会の調べ学習の資料を提出する">
+<label class="field" for="steps">手順・やること <small>必須・1行に1つ（最大6つ）</small></label>
+<textarea class="input" id="steps" maxlength="800" required placeholder="資料を探す&#10;要点をまとめる&#10;ファイルを提出する"></textarea>
+<label class="field" for="deadline">いつまでに？ <small>任意</small></label>
+<input class="input" id="deadline" maxlength="120" placeholder="例：明日の朝9時">
+<label class="field" for="done">どんな状態になれば完了？ <small>任意</small></label>
+<textarea class="input" id="done" maxlength="300" rows="2" placeholder="例：A4一枚、出典を添えたPDF"></textarea>
+<label class="field" for="example">具体的な完成例・見本 <small>任意</small></label>
+<textarea class="input" id="example" maxlength="300" rows="2" placeholder="例：見出し／調べたこと／出典の3項目"></textarea>
+<div class="actions"><button id="generate" class="primary" type="submit">6通りの伝え方を作る</button><button id="reset" class="secondary" type="button">入力を消去</button></div>
+<p class="status" id="input-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section class="panel" aria-labelledby="output-title">
+<div class="result-title"><h2 id="output-title" class="step-heading"><span>2</span>伝え方を比べてみる</h2><p class="hint">内容は変えず、見せ方だけを変更します。好きな形式や、実際に相手に届きそうな形式を試してください。</p></div>
+<div class="tabs" role="tablist" aria-label="伝え方の形式">
+<button id="tab-visual" class="format-tab" type="button" role="tab" aria-controls="output" aria-selected="true" data-mode="visual" disabled>01 図解</button>
+<button id="tab-steps" class="format-tab" type="button" role="tab" aria-controls="output" aria-selected="false" data-mode="steps" disabled>02 手順</button>
+<button id="tab-example" class="format-tab" type="button" role="tab" aria-controls="output" aria-selected="false" data-mode="example" disabled>03 具体例</button>
+<button id="tab-checklist" class="format-tab" type="button" role="tab" aria-controls="output" aria-selected="false" data-mode="checklist" disabled>04 チェック表</button>
+<button id="tab-voice" class="format-tab" type="button" role="tab" aria-controls="output" aria-selected="false" data-mode="voice" disabled>05 話し言葉</button>
+<button id="tab-rhythm" class="format-tab" type="button" role="tab" aria-controls="output" aria-selected="false" data-mode="rhythm" disabled>06 短い区切り</button>
+</div>
+<div id="output" class="empty" role="tabpanel" aria-labelledby="tab-visual" tabindex="0">入力欄に指示を書いて「6通りの伝え方を作る」を押すと、ここに結果が表示されます。</div>
+<div class="result-actions"><button id="copy" class="secondary" type="button" disabled>この形式をコピー</button><button id="edit-input" class="secondary jump-input" type="button">入力へ戻る</button><p id="copy-status" class="status" role="status" aria-live="polite"></p></div>
+<div class="conversation-tip"><strong>最後は相手に聞いてみよう。</strong><br>「この伝え方で分かりやすかった？」「どの部分が分かりにくかった？」形式を比べて、相手と一緒に調整するためのヒントです。</div>
+<p class="small">認知特性は固定的な能力や優劣を決めるものではありません。診断結果がどのタイプであっても、6形式すべてを自由に試せます。</p>
+</section>
+</div>
+<footer>認知特性診断「ミツケの実験室」｜非公式の簡易診断に関連する実験ツールのベータ版。医学的・心理学的診断、効果の保証、学習能力の測定ではありません。<br><a href="/" style="color:#4935a8">認知特性診断のホームへ戻る →</a></footer>
+</main>
+<script>
+'use strict';
+const CASES={
+school:{goal:'社会の調べ学習の資料を提出する',steps:['テーマを1つ選ぶ','信頼できる情報源を2つ以上調べる','要点をA4一枚にまとめる','PDFで提出する'],deadline:'金曜日の17時',done:'A4一枚のPDFに見出し・要点・出典がそろっている',example:'見出し「地域の防災」／調べたことを3つ／参考にした資料名'},
+work:{goal:'来週の打ち合わせ用の資料を作る',steps:['議題を確認する','前回の決定事項を整理する','今回相談したい点を並べる','チームの共有フォルダに置く'],deadline:'木曜日の正午',done:'議題・決定事項・相談したい点が1ページにまとまっている',example:'議題：進捗確認／決定事項：前回の合意／相談：今週決めたいこと'},
+home:{goal:'出かける前の持ち物をそろえる',steps:['明日の予定を確認する','必要な持ち物を並べる','鍵と財布を確認する','玄関にバッグを置く'],deadline:'明日の出発前',done:'バッグと必要な持ち物が玄関にあり、忘れ物がない',example:'バッグの横に鍵・財布・必要な書類を並べて確認する'}
+};
+const FORMATS={
+visual:{title:'図解で伝える',description:'目的・工程・期限を一目で確認する'},
+steps:{title:'手順で伝える',description:'実際に進める順番を確認する'},
+example:{title:'具体例で伝える',description:'ゴールのイメージを共有する'},
+checklist:{title:'チェック表で伝える',description:'必要な項目がそろったか見直す'},
+voice:{title:'話し言葉で伝える',description:'声に出して読みやすい説明にする'},
+rhythm:{title:'短い区切りで伝える',description:'情報を少しずつ区切って読み上げる'}
+};
+const fields=['goal','steps','deadline','done','example'];
+function normalize(raw){
+ const scalar=(key)=>String(raw[key]||'').trim();
+ const steps=String(raw.steps||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ if(!scalar('goal')) throw Error('何をしてほしいか入力してください。');
+ if(!steps.length) throw Error('手順・やることを1行以上入力してください。');
+ if(steps.length>6) throw Error('手順は6行以内で入力してください。');
+ return {goal:scalar('goal'),steps,deadline:scalar('deadline'),done:scalar('done'),example:scalar('example')};
+}
+function detailPairs(data){return [['期限',data.deadline],['完了の目安',data.done],['完成例・見本',data.example]].filter(pair=>Boolean(pair[1]));}
+function plain(data,mode){
+ const heading=FORMATS[mode].title;
+ const stepLines=data.steps.map((s,i)=>mode==='checklist'?'□ '+s:mode==='rhythm'?(i+1)+'｜'+s:(i+1)+'. '+s);
+ const details=detailPairs(data).map(([name,value])=>name+'：'+value);
+ if(mode==='voice'){
+   return ['お願いしたいこと：'+data.goal,'次の順番で進めてください。',...stepLines,...details,'分かりにくいところがあれば確認してください。'].join('\n');
+ }
+ if(mode==='example'){
+   return ['目的：'+data.goal,data.example?'完成例・見本：'+data.example:'完成例・見本：未入力（実物や見本を追加して共有する）',...stepLines,...details.filter(s=>!s.startsWith('完成例・見本：'))].join('\n');
+ }
+ return ['目的：'+data.goal, ...stepLines, ...details].join('\n'+(mode==='visual'?'↓\n':''));
+}
+function make(tag,text,cls){const item=document.createElement(tag);if(typeof text==='string') item.textContent=text;if(cls)item.className=cls;return item;}
+function appendFacts(root,data,omitExample=false){
+ const pairs=detailPairs(data).filter(([name])=>!omitExample||name!=='完成例・見本');if(!pairs.length)return;
+ const dl=make('dl',undefined,'facts');for(const [name,value] of pairs){const row=make('div');row.append(make('dt',name),make('dd',value));dl.append(row);}root.append(dl);
+}
+function render(root,data,mode){
+ root.replaceChildren();
+ root.className='out';
+ const format=FORMATS[mode];root.append(make('h3',format.title),make('p',format.description,'format-desc'));
+ root.append(make('p','目的：'+data.goal));
+ if(mode==='visual'){
+  const flow=make('div',undefined,'flow');
+  for(const [i,s] of data.steps.entries()){
+   if(i){const arrow=make('span','↓','flow-arrow');arrow.setAttribute('aria-hidden','true');flow.append(arrow);}
+   const card=make('div',undefined,'flow-card');card.append(make('b',String(i+1)),make('p',s));flow.append(card);
+  }root.append(flow);appendFacts(root,data);
+ }else if(mode==='example'){
+  const quote=make('div',undefined,'quote');quote.append(make('b','完成例・見本'),make('p',data.example||'未入力。実際の見本を足すと、具体的に伝えられます。',data.example?'':'quote-missing'));root.append(quote);
+  const list=make('ol');for(const s of data.steps)list.append(make('li',s));root.append(list);appendFacts(root,data,true);
+ }else if(mode==='checklist'){
+  const list=make('ul',undefined,'check-list');
+  data.steps.forEach((s,i)=>{const li=make('li'),box=make('input'),label=make('label',s);box.type='checkbox';box.id='todo-'+i;label.htmlFor=box.id;li.append(box,label);list.append(li);});root.append(list);appendFacts(root,data);
+ }else if(mode==='voice'){
+  const bubble=make('div',undefined,'bubble');bubble.append(make('span','伝える人'),make('p','お願いしたいこと：'+data.goal+'。次の順番で進めてください。'));const ol=make('ol');for(const s of data.steps)ol.append(make('li',s));bubble.append(ol);root.append(bubble);appendFacts(root,data);
+  const reply=make('div',undefined,'bubble');reply.append(make('span','相手に確認する'),make('p','分かりにくいところがあれば教えてください。'));root.append(reply);
+ }else if(mode==='rhythm'){
+  const group=make('div');data.steps.forEach((s,i)=>group.append(make('p',(i+1)+'｜'+s,'rhythm')));root.append(group);appendFacts(root,data);
+ }else{
+  const list=make('ol',undefined,'sequential');for(const s of data.steps)list.append(make('li',s));root.append(list);appendFacts(root,data);
+ }
+}
+const el=id=>document.getElementById(id);
+const tabs=Array.from(document.querySelectorAll('.format-tab'));
+const samples=Array.from(document.querySelectorAll('[data-case]'));
+let current=null,mode='visual';
+function sampleState(id){for(const button of samples)button.setAttribute('aria-pressed',String(button.dataset.case===id));}
+function show(selected,focus=false){
+ if(!current)return;mode=selected;
+ for(const tab of tabs){const on=tab.dataset.mode===selected;tab.setAttribute('aria-selected',String(on));tab.tabIndex=on?0:-1;if(on&&focus)tab.focus();}
+ el('output').setAttribute('aria-labelledby','tab-'+selected);
+ render(el('output'),current,selected);
+ el('copy-status').textContent='';
+}
+function generate(){
+ const raw=Object.fromEntries(fields.map(key=>[key,el(key).value]));
+ try{current=normalize(raw);for(const tab of tabs)tab.disabled=false;el('copy').disabled=false;show(mode);el('input-status').className='status';el('input-status').textContent='6通りの形式を用意しました。';return true;}
+ catch(error){el('input-status').className='status error';el('input-status').textContent=error.message;clearOutput();return false;}
+}
+function clearOutput(){current=null;for(const tab of tabs)tab.disabled=true;el('copy').disabled=true;el('copy-status').textContent='';el('output').className='empty';el('output').textContent='入力内容を確認して「6通りの伝え方を作る」を押してください。';}
+function loadSample(name){const data=CASES[name];if(!data)return;for(const key of fields)el(key).value=key==='steps'?data.steps.join('\n'):(data[key]||'');sampleState(name);if(generate()&&window.matchMedia('(max-width:780px)').matches)el('output-title').scrollIntoView({block:'start'});}
+el('form').addEventListener('submit',(event)=>{event.preventDefault();if(generate()&&window.matchMedia('(max-width:780px)').matches)el('output-title').scrollIntoView({block:'start'});});
+for(const button of samples)button.addEventListener('click',()=>loadSample(button.dataset.case));
+el('edit-input').addEventListener('click',()=>el('input-title').scrollIntoView({block:'start'}));
+for(const key of fields)el(key).addEventListener('input',()=>{sampleState(null);if(current){clearOutput();el('input-status').className='status';el('input-status').textContent='内容を変更しました。もう一度作成してください。';}});
+el('reset').addEventListener('click',()=>{el('form').reset();sampleState(null);clearOutput();el('input-status').className='status';el('input-status').textContent='入力を消去しました。';el('goal').focus();});
+for(const [i,tab] of tabs.entries()){
+ tab.addEventListener('click',()=>show(tab.dataset.mode));
+ tab.addEventListener('keydown',event=>{if(!current)return;let next=i;if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(i+1)%tabs.length;else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(i+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();show(tabs[next].dataset.mode,true);});
+}
+el('copy').addEventListener('click',async()=>{
+ if(!current)return;const content=plain(current,mode);
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(content);el('copy-status').textContent='コピーしました。';}
+ catch{
+  const box=make('textarea');box.value=content;box.setAttribute('aria-label','コピー用テキスト');box.className='input';el('output').append(box);box.focus();box.select();el('copy-status').textContent='選択したテキストをコピーしてください。';
+ }
+});
+</script>
+</body>
+</html>

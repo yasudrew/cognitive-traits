@@ -1,17 +1,60 @@
 "use client";
 
-import { track } from "@/lib/analytics";
+import { track, type AnalyticsEvent } from "@/lib/analytics";
+import { useConsent } from "@/lib/consent";
+
+const RESOURCES = [
+  {
+    title: "生徒用・先生用ワークシート",
+    description: "A4の生徒用1枚と、教員用進行シート1枚。印刷・PDF保存に対応しています。",
+    label: "ワークシートを開く",
+    href: "/classroom-worksheet.html",
+    event: "worksheet_open",
+  },
+  {
+    title: "授業の投影スライド",
+    description: "そのまま画面に投影できる7枚。教員用の進行メモ付きで、全画面表示や印刷にも対応しています。",
+    label: "スライドを開く",
+    href: "/classroom-slides.html",
+    event: "classroom_slides_open",
+  },
+  {
+    title: "QR付き配布資料",
+    description: "無料ガイド・ワークシート・任意の診断へのQRコードを、A4用紙1枚で案内できます。",
+    label: "QR配布資料を開く",
+    href: "/classroom-qr-handout.html",
+    event: "classroom_qr_handout_open",
+  },
+] as const satisfies readonly {
+  title: string;
+  description: string;
+  label: string;
+  href: string;
+  event: Extract<AnalyticsEvent, { name: "worksheet_open" | "classroom_slides_open" | "classroom_qr_handout_open" }>["name"];
+}[];
 
 export function ClassroomWorksheetCard() {
+  const consent = useConsent();
   return (
     <section className="card" aria-labelledby="classroom-worksheet-title" style={{ background: "var(--brand-soft)", marginBottom: 24 }}>
-      <h2 id="classroom-worksheet-title" className="section-title">無料の授業用ワークシート</h2>
+      <h2 id="classroom-worksheet-title" className="section-title">無料の15分授業用教材</h2>
       <p style={{ fontSize: 14, color: "var(--sub)", marginBottom: 16 }}>
-        A4の生徒用ワークシートと先生用の進行シートの2枚組です。診断を受けなくても参加でき、印刷やPDF保存に対応しています。
+        診断や結果の提出は不要。授業でそのまま使えるワークシート、投影スライド、QR配布資料です。
       </p>
-      <a className="primary-btn" href="/classroom-worksheet.html" onClick={() => track({ name: "worksheet_open" })}>
-        ワークシートを開く →
-      </a>
+      <div style={{ display: "grid", gap: 12 }}>
+        {RESOURCES.map((resource, index) => (
+          <div key={resource.href} className="card" style={{ margin: 0, padding: 16 }}>
+            <h3 style={{ fontWeight: 700, marginBottom: 4, fontSize: 16 }}>{resource.title}</h3>
+            <p style={{ fontSize: 14, color: "var(--sub)", marginBottom: 12 }}>{resource.description}</p>
+            <a className={index === 0 ? "primary-btn" : "secondary-btn"} style={{ minHeight: 44, padding: "10px 16px", fontSize: 14 }}
+              href={resource.href} onClick={() => {
+                if (consent === "granted") track({ name: resource.event });
+              }}>
+              {resource.label} →
+            </a>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

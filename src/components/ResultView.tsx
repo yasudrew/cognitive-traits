@@ -14,6 +14,7 @@ import { QuickInvite } from "./pair/QuickInvite";
 import { TypeAccordion } from "./TypeAccordion";
 import { TypeArticleLinks } from "./TypeArticleLinks";
 import { TypeGuideView } from "./TypeGuideView";
+import { PracticeWorkbookCard } from "./PracticeWorkbookCard";
 import { AdSlot } from "./AdSlot";
 import { Recommendations } from "./Recommendations";
 import { GUIDE_LABELS } from "@/lib/guides";
@@ -135,6 +136,7 @@ export function ResultView({ analysis, lang, shareUrl, inviteUrl, resultCode, ch
       </div>
 
       <div id="guide">
+        {lang === "ja" && <PracticeWorkbookCard context="result" />}
         {topTypes.map((tp) => (
           <TypeGuideView key={tp.id} id={tp.id} lang={lang} heading={GUIDE_LABELS[lang].forYou} />
         ))}

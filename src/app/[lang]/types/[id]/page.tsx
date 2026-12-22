@@ -6,6 +6,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { Recommendations } from "@/components/Recommendations";
 import { TypeArticleLinks } from "@/components/TypeArticleLinks";
 import { TypeGuideView } from "@/components/TypeGuideView";
+import { PracticeWorkbookCard } from "@/components/PracticeWorkbookCard";
 import { GUIDES } from "@/lib/guides";
 import { TYPE_IDS, UI, getType, isTypeId } from "@/lib/content";
 import { isLang, localePath } from "@/lib/i18n";
@@ -42,6 +43,7 @@ export default async function TypeDetailPage({ params }: PageProps<"/[lang]/type
         <p style={{ fontSize: 14, color: "var(--muted)" }}>{tp.sub}</p>
       </div>
       <TypeGuideView id={id} lang={lang} showHeader={false} />
+      {lang === "ja" && <PracticeWorkbookCard context="type_guide" />}
       {lang === "ja" && <TypeArticleLinks typeId={id} />}
       {lang === "ja" && <Recommendations typeId={id} />}
       <AdSlot lang={lang} />
