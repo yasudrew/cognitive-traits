@@ -92,3 +92,16 @@ test('classroom resource open events contain only event names', () => {
     ]);
   } finally { delete globalThis.window; }
 });
+
+test('practice workbook opening sends only coarse context and no diagnostic or written answers', () => {
+  const calls = [];
+  globalThis.window = {
+    location: { href: 'https://example.com/r/2abcdefghijklmno?x=secret', origin: 'https://example.com' },
+    gtag: (...args) => calls.push(args),
+  };
+  globalThis.document = { referrer: 'https://example.com/pair/2abcdefghijklmno/2yyyyyyyyyyyyyyy' };
+  try {
+    track({ name: 'practice_workbook_open', context: 'result' });
+    assert.deepEqual(calls[0], ['event', 'practice_workbook_open', { context: 'result', page_location: 'https://example.com/r/[code]', page_referrer: 'https://example.com/pair/[a]/[b]' }]);
+  } finally { delete globalThis.window; delete globalThis.document; }
+});
