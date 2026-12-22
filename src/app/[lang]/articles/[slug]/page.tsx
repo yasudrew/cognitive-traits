@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { AdSlot } from "@/components/AdSlot";
 import { ArticleBody, headingsOf } from "@/components/ArticleBody";
+import { ClassroomWorksheetCard } from "@/components/ClassroomWorksheetCard";
 import { CharacterSVG } from "@/components/Illustrations";
 import { Recommendations } from "@/components/Recommendations";
 import { ARTICLES, TOPIC_LABEL, getArticle, relatedArticles } from "@/lib/articles";
@@ -103,6 +104,8 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/article
           ))}
         </ol>
       </nav>
+
+      {a.slug === "teachers-guide" && <ClassroomWorksheetCard />}
 
       <ArticleBody blocks={a.blocks} />
 
