@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { CONSENT_STORAGE_KEY } from "./monetize-config";
+import { CONSENT_STORAGE_KEY, GA_ID } from "./monetize-config";
 
 export type Consent = "granted" | "denied";
 
@@ -31,6 +31,7 @@ export const setConsent = (value: Consent) => {
   } catch {
     // 保存できなくても、このページ表示中は反映する
   }
+  if (GA_ID) (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = value === "denied";
   if (value === "denied") gtag()?.("consent", "update", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
   window.dispatchEvent(new Event(EVENT));
 };

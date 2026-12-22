@@ -10,6 +10,7 @@ import { AnimBar } from "./AnimBar";
 import { ChallengeCta, ChallengeResultView } from "./challenge/ChallengeResultView";
 import { CharacterSVG } from "./Illustrations";
 import { ShareButtons } from "./ShareButtons";
+import { QuickInvite } from "./pair/QuickInvite";
 import { TypeAccordion } from "./TypeAccordion";
 import { TypeArticleLinks } from "./TypeArticleLinks";
 import { TypeGuideView } from "./TypeGuideView";
@@ -100,6 +101,8 @@ export function ResultView({ analysis, lang, shareUrl, inviteUrl, resultCode, ch
         </p>
       </div>
 
+      <QuickInvite lang={lang} inviteUrl={inviteUrl} />
+
       <div className="card" id="categories">
         <h2 className="section-title">{u.catTitle}</h2>
         {categories.map((c, i) => {
@@ -152,14 +155,16 @@ export function ResultView({ analysis, lang, shareUrl, inviteUrl, resultCode, ch
 
       <div id="share">
         <ShareButtons lang={lang} url={shareUrl} text={shareText} imageUrl={localePath(lang, `/r/${resultCode}/story`)} />
-        <ShareButtons
-          lang={lang}
-          url={inviteUrl}
-          text={fill(p.inviteShareText, topLabels)}
-          title={p.inviteCardTitle}
-          lead={p.inviteCardLead}
-          context="invite"
-        />
+        <div id="invite-share" style={{ scrollMarginTop: 24 }}>
+          <ShareButtons
+            lang={lang}
+            url={inviteUrl}
+            text={fill(p.inviteShareText, topLabels)}
+            title={p.inviteCardTitle}
+            lead={p.inviteCardLead}
+            context="invite"
+          />
+        </div>
       </div>
 
       <div className="card">

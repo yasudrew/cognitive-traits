@@ -106,6 +106,20 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </ol>
       </section>
 
+      {lang === "ja" && (
+        <section className="home-section">
+          <h2 className="home-h2">学校・教室で使う方へ</h2>
+          <p className="home-lead">自己理解や相互理解のきっかけに。診断で生徒を分類せずに、伝わり方の違いを話し合う15分の活動例を用意しました。</p>
+          <Link className="type-link-card" href="/articles/teachers-guide">
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 16, fontWeight: 700 }}>先生向け：認知特性を授業でどう扱う？</div>
+              <div style={{ fontSize: 14, color: "var(--sub)" }}>15分のワークと利用時の注意点</div>
+            </div>
+            <span aria-hidden style={{ color: "var(--muted)" }}>›</span>
+          </Link>
+        </section>
+      )}
+
       <section className="home-section faq-section">
         <h2 className="home-h2">{t.faqTitle}</h2>
         <div className="faq">

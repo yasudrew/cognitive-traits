@@ -7,7 +7,7 @@ import { fill, localePath, type Lang } from "@/lib/i18n";
 import { saveLastResult } from "@/lib/last-result";
 import { QUESTIONS } from "@/lib/questions";
 import { clearProgress, parseProgress, saveProgress, useSavedProgressRaw } from "@/lib/quiz-progress";
-import { track } from "@/lib/analytics";
+import { QUIZ_MILESTONES, track, type QuizContext } from "@/lib/analytics";
 import { ANSWER_VALUES, analyze, encodeAnswers, type Answer } from "@/lib/scoring";
 import { SITE_TEXT } from "@/lib/site-text";
 
@@ -25,6 +25,7 @@ export function Quiz({ lang, pairWith }: { lang: Lang; pairWith?: string }) {
   const fresh = idx === 0 && answers.every((a) => a === undefined);
   const showResume = !resumeHandled && fresh && saved !== null && saved.answers.some((a) => a !== null);
   const total = QUESTIONS.length;
+  const quizContext: QuizContext = pairWith ? "invite" : "solo";
   const q = QUESTIONS[idx].text[lang];
   const optionLabel: Record<Answer, string> = { 0: u.optA0, 1: u.optA1, 2: u.opt2, 3: u.optB3, 4: u.optB4 };
 
@@ -33,7 +34,7 @@ export function Quiz({ lang, pairWith }: { lang: Lang; pairWith?: string }) {
     if (complete.length !== total) throw new Error(`Quiz finished with ${complete.length}/${total} answers`);
     const code = encodeAnswers(complete);
     const result = analyze(complete);
-    track({ name: "quiz_complete", top_type: result.sorted[0], profile: result.profile, consistency: result.consistency });
+    track({ name: "quiz_complete", top_type: result.sorted[0], profile: result.profile, consistency: result.consistency, quiz_context: quizContext });
     clearProgress();
     saveLastResult(code);
     router.push(localePath(lang, pairWith ? `/pair/${pairWith}/${code}` : `/r/${code}`));
@@ -52,8 +53,13 @@ export function Quiz({ lang, pairWith }: { lang: Lang; pairWith?: string }) {
 
   const answer = (v: Answer) =>
     transition(() => {
-      if (fresh) track({ name: "quiz_start" });
+      if (fresh) track({ name: "quiz_start", quiz_context: quizContext });
       const next = answers.map((a, i) => (i === idx ? v : a));
+      if (answers[idx] === undefined) {
+        const answered = next.filter((value) => value !== undefined).length;
+        const milestone = QUIZ_MILESTONES.find((value) => value === answered);
+        if (milestone !== undefined) track({ name: "quiz_progress", answered: milestone, quiz_context: quizContext });
+      }
       setAnswers(next);
       setResumeHandled(true);
       if (idx < total - 1) {
@@ -71,7 +77,7 @@ export function Quiz({ lang, pairWith }: { lang: Lang; pairWith?: string }) {
 
   const resume = () => {
     if (!saved) return;
-    track({ name: "quiz_resume", answered: saved.answers.filter((a) => a !== null).length });
+    track({ name: "quiz_resume", answered: saved.answers.filter((a) => a !== null).length, quiz_context: quizContext });
     setAnswers(saved.answers.map((a) => a ?? undefined));
     setIdx(saved.idx);
     setResumeHandled(true);

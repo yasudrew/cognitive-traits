@@ -106,6 +106,15 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/article
 
       <ArticleBody blocks={a.blocks} />
 
+      {a.sources && a.sources.length > 0 && (
+        <section className="card" style={{ marginTop: 24 }}>
+          <h2 className="section-title">参考資料</h2>
+          <ul style={{ paddingLeft: 20, fontSize: 14, lineHeight: 1.7 }}>
+            {a.sources.map((source) => <li key={source.url}><a className="text-link" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}
+          </ul>
+        </section>
+      )}
+
       <div className="final-cta" style={{ marginTop: 40 }}>
         <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{tp ? `あなたは本当に${tp.label}？` : "あなたと相手は、どのタイプ？"}</p>
         <p style={{ fontSize: 14, color: "var(--sub)", marginBottom: 24 }}>
