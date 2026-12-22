@@ -30,6 +30,7 @@ export type ResultSection = (typeof RESULT_SECTIONS)[number];
 
 /** 計測イベント。GA未設定・同意前でも呼んでよい（Consent Mode が送信を制御する） */
 export type AnalyticsEvent =
+  | { name: "worksheet_open" }
   | { name: "quiz_start"; quiz_context: QuizContext }
   | { name: "quiz_resume"; answered: number; quiz_context: QuizContext }
   | { name: "quiz_progress"; answered: QuizMilestone; quiz_context: QuizContext }
