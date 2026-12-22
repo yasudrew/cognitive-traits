@@ -46,7 +46,9 @@ export type AnalyticsEvent =
   | { name: "affiliate_click"; type_id: TypeId; item: string }
   | { name: "result_view"; top_type: TypeId; has_challenge: boolean }
   | { name: "result_section"; section: ResultSection }
-  | { name: "result_link_click"; link_path: string };
+  | { name: "result_link_click"; link_path: string }
+  | { name: "classroom_slides_open" }
+  | { name: "classroom_qr_handout_open" };
 
 /** Preserve campaign attribution, but never collect result or invite codes in URLs. */
 const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"] as const;

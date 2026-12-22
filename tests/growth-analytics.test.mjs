@@ -77,3 +77,18 @@ test('mini experience completion and quiz CTA send no answer or personal data', 
       'https://example.com/mini-experience?utm_source=copy&utm_medium=share&utm_campaign=mini_experience');
   } finally { delete globalThis.window; }
 });
+
+test('classroom resource open events contain only event names', () => {
+  const calls = [];
+  globalThis.window = { gtag: (...args) => calls.push(args) };
+  try {
+    track({ name: 'worksheet_open' });
+    track({ name: 'classroom_slides_open' });
+    track({ name: 'classroom_qr_handout_open' });
+    assert.deepEqual(calls, [
+      ['event', 'worksheet_open', {}],
+      ['event', 'classroom_slides_open', {}],
+      ['event', 'classroom_qr_handout_open', {}],
+    ]);
+  } finally { delete globalThis.window; }
+});
