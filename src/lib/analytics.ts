@@ -7,15 +7,34 @@ export type ShareContext = "result" | "invite" | "pair";
 
 export type ShareMethod = "x" | "line" | "copy" | "native" | "image";
 
+/** Quiz entry context; never send the invitation code. */
+export type QuizContext = "solo" | "invite";
+export const QUIZ_MILESTONES = [5, 10, 15, 20, 25] as const;
+export type QuizMilestone = (typeof QUIZ_MILESTONES)[number];
+
+/** Result/invite path segments contain answers: normalize explicit tracked links. */
+export const analyticsPathname = (path: string): string => {
+  const parts = path.split("/");
+  const offset = parts[1] === "en" || parts[1] === "ja" ? 2 : 1;
+  if (parts[offset] === "r" && parts[offset + 1]) parts[offset + 1] = "[code]";
+  if (parts[offset] === "pair" && parts[offset + 1]) {
+    parts[offset + 1] = "[a]";
+    if (parts[offset + 2]) parts[offset + 2] = "[b]";
+  }
+  return parts.join("/");
+};
+
 /** 結果画面で、どこまで読まれたかを測る区切り（ResultView の id と同じ） */
 export const RESULT_SECTIONS = ["profile", "scores", "categories", "guide", "details", "challenge", "share"] as const;
 export type ResultSection = (typeof RESULT_SECTIONS)[number];
 
 /** 計測イベント。GA未設定・同意前でも呼んでよい（Consent Mode が送信を制御する） */
 export type AnalyticsEvent =
-  | { name: "quiz_start" }
-  | { name: "quiz_resume"; answered: number }
-  | { name: "quiz_complete"; top_type: TypeId; profile: string; consistency: number }
+  | { name: "quiz_start"; quiz_context: QuizContext }
+  | { name: "quiz_resume"; answered: number; quiz_context: QuizContext }
+  | { name: "quiz_progress"; answered: QuizMilestone; quiz_context: QuizContext }
+  | { name: "quiz_complete"; top_type: TypeId; profile: string; consistency: number; quiz_context: QuizContext }
+  | { name: "pair_invite_action"; action: "start" | "use_existing" }
   | { name: "share"; method: ShareMethod; context: ShareContext }
   | { name: "pair_view"; match: number; kind: string }
   | { name: "challenge_start" }

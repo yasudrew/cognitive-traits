@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { RESULT_SECTIONS, track } from "@/lib/analytics";
+import { analyticsPathname, RESULT_SECTIONS, track } from "@/lib/analytics";
 import type { TypeId } from "@/lib/content";
 
 /** 結果画面の外側の要素に付ける印（ResultView の data-result-root） */
@@ -10,7 +10,7 @@ const RESULT_ROOT_ATTR = "data-result-root";
 /** 同じサイト内ならパス、外部なら「ホスト名」を返す（クエリは送らない） */
 const linkTarget = (href: string): string => {
   const u = new URL(href, window.location.href);
-  return u.origin === window.location.origin ? u.pathname : u.host;
+  return u.origin === window.location.origin ? analyticsPathname(u.pathname) : u.host;
 };
 
 /**

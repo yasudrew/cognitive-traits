@@ -51,6 +51,14 @@ npm run deploy    # ビルドして Cloudflare にデプロイ（通常は GitHu
 
 GA4 は Consent Mode v2 で既定を拒否にしており、同意バナーで「同意する」を選んだときだけCookieを使う。
 
+## 集客計測（GA4）
+
+- quiz_start・quiz_resume・quiz_complete の quiz_context は通常の診断 solo または相性診断の招待 invite。期間とユーザー数を揃えて比較する。
+- quiz_progress は新たに回答した累計5・10・15・20・25問の区切りのみ。個別の回答や招待コードは送らない。再開時は quiz_resume と併せて解釈する。
+- pair_invite_action は招待を受けた人の診断開始 start・既存結果の利用 use_existing のクリック。完了とは別に集計する。
+- result_link_click の内部リンクは結果・招待コードを固定のパス名に置換する。GA4が自動収集するページURL等はプロパティの拡張計測設定を含め、別途確認が必要。
+- カスタムディメンション（quiz_context、answered、action）の登録と公開環境でのイベント検証をしてから集計する。過去期間の未計測は0とみなさない。
+
 ## URL構成
 
 | パス | 内容 |
