@@ -45,12 +45,39 @@ export type AnalyticsEvent =
   | { name: "result_section"; section: ResultSection }
   | { name: "result_link_click"; link_path: string };
 
+/** Preserve campaign attribution, but never collect result or invite codes in URLs. */
+const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"] as const;
+export const analyticsLocation = (raw: string, siteOrigin: string): string => {
+  if (!raw) return "";
+  try {
+    const url = new URL(raw, siteOrigin);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+    if (url.origin !== siteOrigin) return url.origin + "/";
+    const clean = new URL(analyticsPathname(url.pathname), url.origin);
+    for (const key of CAMPAIGN_KEYS) {
+      const value = url.searchParams.get(key);
+      if (value && /^[a-zA-Z0-9_.-]{1,80}$/.test(value) && !/^2[a-y]{15}$/.test(value)) clean.searchParams.set(key, value);
+    }
+    return clean.toString();
+  } catch { return ""; }
+};
+
+export type PageAnalyticsContext = { page_location: string; page_referrer: string };
+export const currentAnalyticsContext = (): PageAnalyticsContext | undefined => {
+  if (typeof window === "undefined" || !window.location) return undefined;
+  const current = analyticsLocation(window.location.href, window.location.origin);
+  const saved = (window as unknown as { ctAnalyticsPage?: PageAnalyticsContext }).ctAnalyticsPage;
+  const previous = saved?.page_location === current ? saved.page_referrer : saved?.page_location;
+  const referrer = previous ?? analyticsLocation(document.referrer, window.location.origin);
+  return { page_location: current, page_referrer: referrer };
+};
+
 export const track = (e: AnalyticsEvent) => {
   if (typeof window === "undefined") return;
   const g = (window as unknown as { gtag?: Gtag }).gtag;
   if (typeof g !== "function") return;
   const { name, ...params } = e;
-  g("event", name, params);
+  g("event", name, { ...params, ...currentAnalyticsContext() });
 };
 
 /**

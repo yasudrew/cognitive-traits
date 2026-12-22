@@ -36,3 +36,27 @@ test('existing invite sharing retains campaign attribution', () => {
   assert.equal(url.searchParams.get('utm_medium'), 'share');
   assert.equal(url.searchParams.get('utm_campaign'), 'invite');
 });
+
+test('analytics URL carries only campaign metadata, not responses', async () => {
+  const { analyticsLocation } = await import('../src/lib/analytics.ts');
+  const origin = 'https://example.com';
+  assert.equal(analyticsLocation(origin + '/r/2abcdefghijklmno?x=secret&foo=secret&utm_source=note&utm_medium=social', origin), origin + '/r/[code]?utm_source=note&utm_medium=social');
+  assert.equal(analyticsLocation(origin + '/quiz?pair=2abcdefghijklmno&utm_campaign=invite', origin), origin + '/quiz?utm_campaign=invite');
+  assert.equal(analyticsLocation(origin + '/en/pair/2abcdefghijklmno/2yyyyyyyyyyyyyyy?utm_content=2abcdefghijklmno', origin), origin + '/en/pair/[a]/[b]');
+  assert.equal(analyticsLocation('https://classroom.google.com/private/path?token=secret', origin), 'https://classroom.google.com/');
+  assert.equal(analyticsLocation('javascript:alert(1)', origin), '');
+});
+
+test('custom events override private current URL and previous referrer', () => {
+  const calls = [];
+  globalThis.window = {
+    location: { href: 'https://example.com/quiz?pair=2abcdefghijklmno&utm_campaign=invite', origin: 'https://example.com' },
+    ctAnalyticsPage: { page_location: 'https://example.com/', page_referrer: 'https://classroom.google.com/' },
+    gtag: (...args) => calls.push(args),
+  };
+  globalThis.document = { referrer: 'https://classroom.google.com/private' };
+  try {
+    track({ name: 'quiz_start', quiz_context: 'invite' });
+    assert.deepEqual(calls[0], ['event', 'quiz_start', { quiz_context: 'invite', page_location: 'https://example.com/quiz?utm_campaign=invite', page_referrer: 'https://example.com/' }]);
+  } finally { delete globalThis.window; delete globalThis.document; }
+});
