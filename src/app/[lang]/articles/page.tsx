@@ -24,6 +24,9 @@ export default async function ArticlesPage({ params }: PageProps<"/[lang]/articl
     <div className="fadein" style={{ paddingTop: 40, paddingBottom: 40 }}>
       <h1 style={{ fontSize: 32, fontWeight: 700, marginBottom: 8 }}>読みもの</h1>
       <p style={{ fontSize: 16, color: "var(--sub)", marginBottom: 32 }}>{DESCRIPTION}</p>
+      <p style={{ fontSize: 14, color: "var(--sub)", marginBottom: 32 }}>
+        自分の覚え方や情報の受け取り方をまだ振り返ったことがない方は、<Link href="/" className="text-link">覚え方のタイプを知る無料30問の認知特性診断</Link>から試してみることもできます。診断を受けなくても、どの記事も読めます。
+      </p>
       {TOPICS.filter((topic) => ARTICLES.some((a) => a.topic === topic)).map((topic) => (
         <section key={topic} style={{ marginBottom: 40 }}>
           <h2 className="home-h2" style={{ fontSize: 24 }}>

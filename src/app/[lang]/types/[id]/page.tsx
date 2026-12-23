@@ -42,6 +42,11 @@ export default async function TypeDetailPage({ params }: PageProps<"/[lang]/type
         <h1 className="result-top-label" style={{ fontSize: 32, fontWeight: 700, color: tp.color, marginBottom: 4 }}>{tp.label}</h1>
         <p style={{ fontSize: 14, color: "var(--muted)" }}>{tp.sub}</p>
       </div>
+      {lang === "ja" && id === "radio" && (
+        <p style={{ fontSize: 14, color: "var(--sub)", marginBottom: 24 }}>
+          話を聞いて覚える方法だけが自分に合うとは限りません。<Link className="text-link" href="/">覚え方のタイプを知る無料30問の認知特性診断</Link>では、ラジオタイプを含む6つの傾向を振り返れます。
+        </p>
+      )}
       <TypeGuideView id={id} lang={lang} showHeader={false} />
       {lang === "ja" && <PracticeWorkbookCard context="type_guide" />}
       {lang === "ja" && <TypeArticleLinks typeId={id} />}
