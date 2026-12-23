@@ -113,7 +113,7 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/article
       {a.topic === "guide" && <CommunicationToolCard />}
       {a.slug === "oral-instructions-memo" && (
         <p style={{ fontSize: 14, color: "var(--sub)", marginBottom: 24 }}>
-          毎日の工夫を記録したい方は、<a className="text-link" href="/practice-workbook.html" referrerPolicy="no-referrer">無料の実践ノート（7日間の振り返りシート）</a>も使えます。診断結果の記入は不要です。
+          毎日の工夫を記録したい方は、<Link className="text-link" href="/practice" referrerPolicy="no-referrer">無料の実践ノート（7日間の振り返りシート）</Link>も使えます。診断結果の記入は不要です。
         </p>
       )}
 
