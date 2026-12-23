@@ -47,7 +47,7 @@ export function Nav({ lang }: { lang: Lang }) {
             {u.navResult}
           </Link>
         )}
-        <Link className="nav-link lang-switch" href={localePath(otherLang, base)} onClick={close} hrefLang={otherLang}>
+        <Link className="nav-link lang-switch" href={localePath(otherLang, base === "/practice" ? "/" : base)} onClick={close} hrefLang={otherLang}>
           {lang === "ja" ? "English" : "日本語"}
         </Link>
       </div>

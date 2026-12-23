@@ -1,4 +1,6 @@
 import type { TypeId } from "./content";
+import type { ResultReferralAction } from "./result-referral";
+import type { PracticeResource, PracticeTheme } from "./practice-hub";
 
 type Gtag = (...args: unknown[]) => void;
 
@@ -35,6 +37,8 @@ export type AnalyticsEvent =
   | { name: "mini_experience_quiz_click" }
   | { name: "practice_workbook_open"; context: "result" | "type_guide" }
   | { name: "communication_tool_open" }
+  | { name: "practice_resource_open"; resource: PracticeResource }
+  | { name: "practice_interest_submit"; theme: PracticeTheme }
   | { name: "quiz_start"; quiz_context: QuizContext }
   | { name: "quiz_resume"; answered: number; quiz_context: QuizContext }
   | { name: "quiz_progress"; answered: QuizMilestone; quiz_context: QuizContext }
@@ -46,11 +50,14 @@ export type AnalyticsEvent =
   | { name: "challenge_start" }
   | { name: "challenge_complete"; rotation: number; memory: number }
   | { name: "affiliate_click"; type_id: TypeId; item: string }
+  | { name: "result_referral_view"; context: "saved_different" | "no_saved" }
+  | { name: "result_referral_action"; action: ResultReferralAction }
   | { name: "result_view"; top_type: TypeId; has_challenge: boolean }
   | { name: "result_section"; section: ResultSection }
   | { name: "result_link_click"; link_path: string }
   | { name: "classroom_slides_open" }
-  | { name: "classroom_qr_handout_open" };
+  | { name: "classroom_qr_handout_open" }
+  | { name: "classroom_pdf_download"; resource: "worksheet" | "slides" | "qr_handout" };
 
 /** Preserve campaign attribution, but never collect result or invite codes in URLs. */
 const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"] as const;

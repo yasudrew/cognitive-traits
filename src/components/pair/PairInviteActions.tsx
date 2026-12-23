@@ -12,6 +12,7 @@ export function PairInviteActions({ lang, inviter }: { lang: Lang; inviter: stri
   const last = useLastResult()?.split("?")[0] ?? null;
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+      <p style={{ fontSize: 13, color: "var(--sub)", textAlign: "left", maxWidth: 560 }}>{t.comparisonPrivacy}</p>
       <Link className="primary-btn" href={localePath(lang, `/quiz?pair=${inviter}`)} onClick={() => track({ name: "pair_invite_action", action: "start" })}>
         {t.inviteStart}
         <span style={{ marginLeft: 8 }}>→</span>
@@ -21,6 +22,7 @@ export function PairInviteActions({ lang, inviter }: { lang: Lang; inviter: stri
           {t.inviteUseMine}
         </Link>
       )}
+      <Link className="text-link" href={localePath(lang, "/quiz")}>{t.soloStart}</Link>
     </div>
   );
 }

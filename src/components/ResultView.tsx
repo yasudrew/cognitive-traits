@@ -10,7 +10,7 @@ import { AnimBar } from "./AnimBar";
 import { ChallengeCta, ChallengeResultView } from "./challenge/ChallengeResultView";
 import { CharacterSVG } from "./Illustrations";
 import { ShareButtons } from "./ShareButtons";
-import { QuickInvite } from "./pair/QuickInvite";
+import { ResultNextActions } from "./ResultNextActions";
 import { TypeAccordion } from "./TypeAccordion";
 import { TypeArticleLinks } from "./TypeArticleLinks";
 import { TypeGuideView } from "./TypeGuideView";
@@ -77,6 +77,8 @@ export function ResultView({ analysis, lang, shareUrl, inviteUrl, resultCode, ch
         <p style={{ fontSize: 14, color: "var(--sub)" }}>{single ? u.resultYourTop : fill(u.resultTied, topTypes.length)}</p>
       </div>
 
+      <ResultNextActions key={resultCode} lang={lang} inviteUrl={inviteUrl} resultCode={resultCode} />
+
       <nav className="toc" aria-label={t.tocTitle}>
         {TOC_KEYS.map((k) => (
           <a key={k} href={`#${k}`}>
@@ -101,8 +103,6 @@ export function ResultView({ analysis, lang, shareUrl, inviteUrl, resultCode, ch
           {u.maxNote}
         </p>
       </div>
-
-      <QuickInvite lang={lang} inviteUrl={inviteUrl} />
 
       <div className="card" id="categories">
         <h2 className="section-title">{u.catTitle}</h2>

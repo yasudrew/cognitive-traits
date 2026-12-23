@@ -111,6 +111,12 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/article
       <ArticleBody blocks={a.blocks} />
 
       {a.topic === "guide" && <CommunicationToolCard />}
+      {a.slug === "oral-instructions-memo" && (
+        <p style={{ fontSize: 14, color: "var(--sub)", marginBottom: 24 }}>
+          毎日の工夫を記録したい方は、<Link className="text-link" href="/practice" referrerPolicy="no-referrer">無料の実践ノート（7日間の振り返りシート）</Link>も使えます。診断結果の記入は不要です。
+        </p>
+      )}
+
 
       {a.sources && a.sources.length > 0 && (
         <section className="card" style={{ marginTop: 24 }}>
@@ -122,9 +128,9 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/article
       )}
 
       <div className="final-cta" style={{ marginTop: 40 }}>
-        <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{tp ? `あなたは本当に${tp.label}？` : "あなたと相手は、どのタイプ？"}</p>
+        <p style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{a.slug === "oral-instructions-memo" ? "自分の情報の受け取り方を振り返ってみる" : tp ? `あなたは本当に${tp.label}？` : "あなたと相手は、どのタイプ？"}</p>
         <p style={{ fontSize: 14, color: "var(--sub)", marginBottom: 24 }}>
-          {a.topic === "relationships" || a.topic === "guide" ? "30問・約5分。結果ページから、友だちや家族を相性診断に招待できます。" : "30問・約5分で、6タイプのバランスがわかります。"}
+          {a.slug === "oral-instructions-memo" ? "無料30問・約5分の非公式の簡易診断です。覚え方や受け取り方の傾向を考えるヒントに。診断なしでも、この記事の方法は試せます。" : a.topic === "relationships" || a.topic === "guide" ? "30問・約5分。結果ページから、友だちや家族を相性診断に招待できます。" : "30問・約5分で、6タイプのバランスがわかります。"}
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <Link className="primary-btn" href={localePath(lang, "/quiz")}>

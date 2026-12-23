@@ -20,6 +20,8 @@ type ArticleBase = {
   updated: string;
   blocks: readonly Block[];
   sources?: readonly { label: string; url: string }[];
+  /** 記事固有の関連導線がある場合のみ優先順を指定する */
+  relatedSlugs?: readonly string[];
 };
 
 export type Article = ArticleBase & ({ topic: "guide"; typeId: null } | { topic: Exclude<ArticleTopic, "guide">; typeId: TypeId });

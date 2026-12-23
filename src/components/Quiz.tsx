@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { UI } from "@/lib/content";
 import { fill, localePath, type Lang } from "@/lib/i18n";
@@ -10,6 +11,7 @@ import { clearProgress, parseProgress, saveProgress, useSavedProgressRaw } from 
 import { QUIZ_MILESTONES, track, type QuizContext } from "@/lib/analytics";
 import { ANSWER_VALUES, analyze, encodeAnswers, type Answer } from "@/lib/scoring";
 import { SITE_TEXT } from "@/lib/site-text";
+import { PAIR_TEXT } from "@/lib/pair-text";
 
 export function Quiz({ lang, pairWith }: { lang: Lang; pairWith?: string }) {
   const u = UI[lang];
@@ -125,6 +127,13 @@ export function Quiz({ lang, pairWith }: { lang: Lang; pairWith?: string }) {
               {t.restartBtn}
             </button>
           </div>
+        </div>
+      )}
+      {idx === 0 && pairWith && (
+        <div className="quiz-note">
+          <p><strong>{PAIR_TEXT[lang].compareQuizNotice}</strong></p>
+          <p>{PAIR_TEXT[lang].comparisonPrivacy}</p>
+          <Link className="text-link" href={localePath(lang, "/quiz")}>{PAIR_TEXT[lang].soloStart}</Link>
         </div>
       )}
       {idx === 0 && <p className="quiz-note">{u.quizNote}</p>}

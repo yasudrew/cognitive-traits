@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { analyticsPathname, RESULT_SECTIONS, track } from "@/lib/analytics";
 import type { TypeId } from "@/lib/content";
+import { isResultReferralAction } from "@/lib/result-referral";
 
 /** 結果画面の外側の要素に付ける印（ResultView の data-result-root） */
 const RESULT_ROOT_ATTR = "data-result-root";
@@ -51,6 +52,12 @@ export function ResultTracker({ topType, hasChallenge }: { topType: TypeId; hasC
       if (!(a instanceof HTMLAnchorElement) || !a.closest(`[${RESULT_ROOT_ATTR}]`)) return;
       // 目次（同じページ内の移動）は「次へ進んだ」に含めない
       if (a.getAttribute("href")?.startsWith("#")) return;
+      const referralAction = a.getAttribute("data-result-referral-action");
+      if (isResultReferralAction(referralAction)) {
+        // Record the particular CTA instead of also logging a generic result-link event.
+        track({ name: "result_referral_action", action: referralAction });
+        return;
+      }
       track({ name: "result_link_click", link_path: linkTarget(a.href) });
     };
     document.addEventListener("click", onClick);
