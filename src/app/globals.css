@@ -320,3 +320,15 @@ a{color:inherit}
   .mini-home-teaser{justify-content:center}
   .mini-home-teaser img{width:96px}
 }
+
+
+/* 結果を共有された人向けの導線。保存された同一結果の場合は招待カードを表示する。 */
+.result-next-actions{background:var(--brand-soft)}
+.result-next-actions .section-title{margin-bottom:8px;font-size:18px;line-height:1.5}
+.result-next-actions p{font-size:14px;color:var(--sub);line-height:1.7;margin-bottom:16px}
+.result-next-actions .primary-btn,.result-next-actions .secondary-btn{padding:12px 18px;line-height:1.45;gap:8px;text-align:center}
+.result-next-compare{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.result-next-compare h3{font-size:15px;line-height:1.5;margin-bottom:6px}
+.result-next-compare p{font-size:12px;margin-bottom:12px}
+.result-next-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.result-next-buttons .secondary-btn{font-size:14px}

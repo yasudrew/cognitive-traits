@@ -1,4 +1,5 @@
 import type { TypeId } from "./content";
+import type { ResultReferralAction } from "./result-referral";
 
 type Gtag = (...args: unknown[]) => void;
 
@@ -46,6 +47,8 @@ export type AnalyticsEvent =
   | { name: "challenge_start" }
   | { name: "challenge_complete"; rotation: number; memory: number }
   | { name: "affiliate_click"; type_id: TypeId; item: string }
+  | { name: "result_referral_view"; context: "saved_different" | "no_saved" }
+  | { name: "result_referral_action"; action: ResultReferralAction }
   | { name: "result_view"; top_type: TypeId; has_challenge: boolean }
   | { name: "result_section"; section: ResultSection }
   | { name: "result_link_click"; link_path: string }
