@@ -105,3 +105,12 @@ test('practice workbook opening sends only coarse context and no diagnostic or w
     assert.deepEqual(calls[0], ['event', 'practice_workbook_open', { context: 'result', page_location: 'https://example.com/r/[code]', page_referrer: 'https://example.com/pair/[a]/[b]' }]);
   } finally { delete globalThis.window; delete globalThis.document; }
 });
+
+test('classroom PDF download event specifies only resource kind', () => {
+  const calls = [];
+  globalThis.window = { gtag: (...args) => calls.push(args) };
+  try {
+    track({ name: 'classroom_pdf_download', resource: 'worksheet' });
+    assert.deepEqual(calls, [['event', 'classroom_pdf_download', { resource: 'worksheet' }]]);
+  } finally { delete globalThis.window; }
+});

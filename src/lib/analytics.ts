@@ -50,7 +50,8 @@ export type AnalyticsEvent =
   | { name: "result_section"; section: ResultSection }
   | { name: "result_link_click"; link_path: string }
   | { name: "classroom_slides_open" }
-  | { name: "classroom_qr_handout_open" };
+  | { name: "classroom_qr_handout_open" }
+  | { name: "classroom_pdf_download"; resource: "worksheet" | "slides" | "qr_handout" };
 
 /** Preserve campaign attribution, but never collect result or invite codes in URLs. */
 const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"] as const;
