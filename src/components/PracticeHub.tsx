@@ -5,6 +5,8 @@ import { useRef, useState, type ReactNode } from "react";
 import { track } from "@/lib/analytics";
 import { useConsent } from "@/lib/consent";
 import { GA_ID } from "@/lib/monetize-config";
+import { PracticeLabPreviewLink } from "@/components/PracticeLabPurchase";
+import { PRACTICE_LAB_NOTE_URL } from "@/lib/practice-lab";
 import {
   COMMUNICATION_TOOL_PATH,
   PRACTICE_CARDS,
@@ -137,8 +139,9 @@ export function PracticeHub() {
         <p style={{ fontSize: 12, fontWeight: 700, color: "var(--brand)", marginBottom: 6 }}>大人の方向け・任意のアンケート</p>
         <h2 id="practice-interest-title" className="section-title">もっと試したいワークはありますか？</h2>
         <p style={{ fontSize: 14, color: "var(--sub)", marginBottom: 12 }}>
-          ミツケでは追加の実践ガイド（有料版を含む）を検討しています。現在は販売していません。関心があるテーマを1つ教えてください。
+          ミツケでは追加の実践ガイド（有料版を含む）を開発しています。{!PRACTICE_LAB_NOTE_URL && "現在は販売していません。"}関心があるテーマを1つ教えてください。
         </p>
+        <div style={{marginBottom:16}}><PracticeLabPreviewLink/></div>
         <div>
           <fieldset disabled={Boolean(submitted)} style={{ border: 0, padding: 0, display: "grid", gap: 8, minWidth: 0 }}>
             <legend className="section-title" style={{ fontSize: 14, marginBottom: 10 }}>どんなテーマに興味がありますか？</legend>
