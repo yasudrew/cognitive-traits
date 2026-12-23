@@ -19,6 +19,12 @@ export const articlesForType = (typeId: TypeId): Article[] => ARTICLES.filter((a
  * 伝え方ガイドは、ほかのガイド → タイプ別の人間関係、の順
  */
 export const relatedArticles = (article: Article, limit = 4): Article[] => {
+  if (article.relatedSlugs) {
+    return article.relatedSlugs.flatMap((slug) => {
+      const related = getArticle(slug);
+      return related && related.slug !== article.slug ? [related] : [];
+    }).slice(0, limit);
+  }
   if (article.typeId === null) {
     const guides = ARTICLES.filter((a) => a.topic === "guide" && a.slug !== article.slug);
     const relationships = ARTICLES.filter((a) => a.topic === "relationships");
