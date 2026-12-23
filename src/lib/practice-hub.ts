@@ -17,6 +17,8 @@ export const PRACTICE_RESOURCES = [
   "workbook",
   "seven_day",
   "communication_tool",
+  "lab_preview",
+  "lab_purchase",
 ] as const;
 
 export const PRACTICE_THEMES = [
