@@ -6,6 +6,7 @@ import { CATEGORIES, TYPE_IDS, TYPE_TAGLINE, UI, getType, type CategoryId } from
 import { isLang, localePath } from "@/lib/i18n";
 import { SITE_TEXT } from "@/lib/site-text";
 import { MINI_PATH, MINI_TEXT } from "@/lib/mini-experience";
+import { PRACTICE_HUB_PATH } from "@/lib/practice-hub";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -67,6 +68,20 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <Link className="secondary-btn" href={localePath(lang, MINI_PATH)}>{MINI_TEXT[lang].homeCta} <span aria-hidden="true">→</span></Link>
         </div>
       </section>
+
+      {lang === "ja" && (
+        <section className="home-section">
+          <h2 className="home-h2">日常で活かしてみる</h2>
+          <Link className="type-link-card" href={PRACTICE_HUB_PATH}>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 12, color: "var(--brand)", fontWeight: 700 }}>無料・ミツケの実践室</div>
+              <div style={{ fontSize: 16, fontWeight: 700 }}>ちがいを活かす実践ノート</div>
+              <div style={{ fontSize: 14, color: "var(--sub)" }}>6つの短いワーク、7日間記録、伝え方の翻訳室。仕事や日常で試してみよう。</div>
+            </div>
+            <span aria-hidden style={{ color: "var(--muted)" }}>›</span>
+          </Link>
+        </section>
+      )}
 
       <section className="home-section">
         <h2 className="home-h2">{t.typesTitle}</h2>

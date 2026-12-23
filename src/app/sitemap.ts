@@ -13,8 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "/" ? 1 : 0.7,
     alternates: { languages: Object.fromEntries(LANGS.map((l) => [l, absoluteUrl(l, path)])) },
   }));
-  // 記事は日本語のみなので hreflang は付けない
+  // 記事・実践ノートは日本語のみなので hreflang は付けない
   const articles: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("ja", "/practice"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("ja", "/articles"), changeFrequency: "weekly", priority: 0.8 },
     ...ARTICLES.map((a) => ({ url: absoluteUrl("ja", `/articles/${a.slug}`), lastModified: a.updated, changeFrequency: "monthly" as const, priority: 0.8 })),
   ];

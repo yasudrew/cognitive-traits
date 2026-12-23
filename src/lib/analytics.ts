@@ -1,5 +1,6 @@
 import type { TypeId } from "./content";
 import type { ResultReferralAction } from "./result-referral";
+import type { PracticeResource, PracticeTheme } from "./practice-hub";
 
 type Gtag = (...args: unknown[]) => void;
 
@@ -36,6 +37,8 @@ export type AnalyticsEvent =
   | { name: "mini_experience_quiz_click" }
   | { name: "practice_workbook_open"; context: "result" | "type_guide" }
   | { name: "communication_tool_open" }
+  | { name: "practice_resource_open"; resource: PracticeResource }
+  | { name: "practice_interest_submit"; theme: PracticeTheme }
   | { name: "quiz_start"; quiz_context: QuizContext }
   | { name: "quiz_resume"; answered: number; quiz_context: QuizContext }
   | { name: "quiz_progress"; answered: QuizMilestone; quiz_context: QuizContext }
