@@ -72,6 +72,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {lang === "ja" && (
         <section className="home-section">
           <h2 className="home-h2">日常で活かしてみる</h2>
+          <Link className="type-link-card" href="/personal-guide">
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 12, color: "var(--brand)", fontWeight: 700 }}>NEW・無料</div>
+              <div style={{ fontSize: 16, fontWeight: 700 }}>自分と相手の取扱説明書</div>
+              <div style={{ fontSize: 14, color: "var(--sub)" }}>認知特性×性格傾向×愛情表現。学び・仕事・会話・恋愛の工夫を作ろう。</div>
+            </div>
+            <span aria-hidden style={{ color: "var(--muted)" }}>›</span>
+          </Link>
           <Link className="type-link-card" href={PRACTICE_HUB_PATH}>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 12, color: "var(--brand)", fontWeight: 700 }}>無料・ミツケの実践室</div>

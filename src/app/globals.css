@@ -332,3 +332,35 @@ a{color:inherit}
 .result-next-compare p{font-size:12px;margin-bottom:12px}
 .result-next-buttons{display:flex;gap:8px;flex-wrap:wrap}
 .result-next-buttons .secondary-btn{font-size:14px}
+
+/* Personal guide */
+.guide-page{padding:32px 0 20px}
+.guide-hero{padding:24px;background:#eeebfa;border:1px solid #d9d2f2;border-radius:20px;margin-bottom:22px}
+.guide-hero h1{font-size:32px;line-height:1.35;margin-bottom:14px;letter-spacing:.01em}
+.guide-hero .eyebrow{margin-bottom:12px}
+.guide-small{font-size:13px;color:var(--muted);line-height:1.75;margin:12px 0}
+.guide-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.guide-mode button{font:inherit;font-weight:700;min-height:48px;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;cursor:pointer}
+.guide-mode button[aria-pressed=true]{background:var(--brand-soft);border:2px solid var(--brand);color:var(--brand-hover)}
+.guide-profile{min-width:0;padding:18px;display:grid;gap:16px;margin-top:20px}
+.guide-profile>legend{font-size:17px;font-weight:700;color:var(--brand-hover);padding:0 8px}
+.guide-field{display:grid;gap:6px;font-size:14px;font-weight:700}
+.guide-page select,.guide-page textarea{font:inherit;width:100%;min-width:0;max-width:100%;border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:var(--text);padding:12px;min-height:48px}
+.guide-affection{border:0;min-width:0;display:grid;gap:8px}
+.guide-affection legend{font-weight:700;font-size:14px;margin-bottom:8px}
+.guide-choice{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer}
+.guide-choice input{width:18px;height:18px;accent-color:var(--brand)}
+.guide-wide{width:100%;white-space:normal;line-height:1.5;text-align:center}
+.guide-wide:disabled{opacity:.5;cursor:not-allowed}
+.guide-results{scroll-margin-top:20px}
+.guide-result-header{padding:28px 0 18px}
+.guide-result-header h2{font-size:25px;margin-bottom:8px}
+.guide-scene h3{font-size:18px;margin-bottom:16px}
+.guide-scene h3 span{color:var(--brand);font-size:13px}
+.guide-person{background:#f7f6fb;border-radius:12px;padding:14px;margin-top:8px;font-size:14px}
+.guide-person strong{color:var(--brand-hover);font-size:13px}
+.guide-person li{margin-left:20px;margin-top:5px}
+.guide-dialogue{font-size:14px;margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+.guide-share h2{font-size:18px;margin-bottom:8px}
+.guide-share p{font-size:14px;margin-bottom:12px}
+.guide-page :is(select,input,textarea):focus-visible{outline:3px solid var(--brand);outline-offset:2px}

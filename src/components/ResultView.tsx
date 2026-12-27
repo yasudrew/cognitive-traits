@@ -78,6 +78,11 @@ export function ResultView({ analysis, lang, shareUrl, inviteUrl, resultCode, ch
       </div>
 
       <ResultNextActions key={resultCode} lang={lang} inviteUrl={inviteUrl} resultCode={resultCode} />
+      {lang === "ja" && <section className="card">
+        <h2 className="section-title">診断結果から、取扱説明書を作る</h2>
+        <p style={{fontSize:14,marginBottom:12}}>認知特性に性格傾向・愛情表現を組み合わせ、日常で使える工夫を見つけよう。</p>
+        <Link href="/personal-guide" className="secondary-btn">自分と相手の取扱説明書 →</Link>
+      </section>}
 
       <nav className="toc" aria-label={t.tocTitle}>
         {TOC_KEYS.map((k) => (
