@@ -33,6 +33,7 @@ export type ResultSection = (typeof RESULT_SECTIONS)[number];
 /** 計測イベント。GA未設定・同意前でも呼んでよい（Consent Mode が送信を制御する） */
 export type AnalyticsEvent =
   | { name: "worksheet_open" }
+  | { name: "personal_guide_complete" | "personal_guide_copy" | "personal_guide_share" | "personal_guide_quiz_click" }
   | { name: "mini_experience_complete" }
   | { name: "mini_experience_quiz_click" }
   | { name: "practice_workbook_open"; context: "result" | "type_guide" }

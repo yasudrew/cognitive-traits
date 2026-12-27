@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   // 記事・実践ノートは日本語のみなので hreflang は付けない
   const articles: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("ja", "/personal-guide"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("ja", "/practice"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("ja", "/practice-lab"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("ja", "/articles"), changeFrequency: "weekly", priority: 0.8 },
