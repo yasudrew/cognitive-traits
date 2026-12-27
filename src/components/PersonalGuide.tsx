@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { ConsultationGuide } from "./ConsultationGuide";
 import { track } from "@/lib/analytics";
 import { useConsent } from "@/lib/consent";
 import { GA_ID } from "@/lib/monetize-config";
@@ -79,6 +80,7 @@ export function PersonalGuide() {
       <button type="button" className="primary-btn guide-wide" onClick={()=>copy(result.other?pairGuideText(result.me,result.other):guideText(result.me,"わたしの取扱説明書"),"personal_guide_copy")}>説明書の文章をコピー</button>
       <p className="guide-small">コピーした文章には選んだ好みに応じた工夫が含まれます。二人分の場合は相手にも共有の同意を確認してください。</p></>}
     </section>
+    <ConsultationGuide me={result?.me} other={result?.other} onCopied={()=>record("personal_guide_copy")}/>
     <section className="card guide-share"><h2>相手にも試してもらう</h2><p>あなたの入力や結果は含まれない共通のリンクをコピーします。離れた相手とはそれぞれ作って文章を見せ合えます。</p>
       <button type="button" className="secondary-btn guide-wide" onClick={()=>copy(new URL(GUIDE_PATH+"?utm_source=copy&utm_medium=share&utm_campaign=personal_guide",window.location.origin).toString(),"personal_guide_share")}>体験リンクをコピー</button>
       <p role="status" className="guide-small">{copyStatus}</p>{copyFallback&&<textarea aria-label="コピー用テキスト" readOnly value={copyFallback} rows={5}/>}

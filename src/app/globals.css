@@ -364,3 +364,14 @@ a{color:inherit}
 .guide-share h2{font-size:18px;margin-bottom:8px}
 .guide-share p{font-size:14px;margin-bottom:12px}
 .guide-page :is(select,input,textarea):focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+/* Practical scenario guide: readable as a small manual rather than a result card. */
+.consultation-guide{margin-top:28px;padding:22px;line-height:1.8}
+.consultation-guide h2{font-size:clamp(20px,4vw,26px);line-height:1.5;margin:10px 0}
+.consultation-fields{display:grid;gap:16px;margin-top:20px}
+.consultation-result{border-top:1px solid var(--border);margin-top:24px;padding-top:20px}
+.consultation-result h3{margin:22px 0 8px;font-size:17px}
+.consultation-result ol{padding-left:1.5em}
+.consultation-result li{margin-bottom:8px}
+.consultation-result .guide-person p+p{margin-top:8px}
+@media(max-width:420px){.consultation-guide{padding:16px}}
