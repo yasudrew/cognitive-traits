@@ -5,9 +5,9 @@ import { buildConsultationGuide, consultationProfileHints, consultationText, PAC
 
 import type { GuideProfile } from "@/lib/personal-guide";
 
-type Props = { me?:GuideProfile; other?:GuideProfile|null; onCopied: ()=>void };
+type Props = { me?:GuideProfile; other?:GuideProfile|null; onGenerated: ()=>void; onCopied: ()=>void };
 
-export function ConsultationGuide({me,other,onCopied}:Props) {
+export function ConsultationGuide({me,other,onGenerated,onCopied}:Props) {
   const [choices,setChoices]=useState<ConsultationChoices>({request:"listen",reaction:"unknown",pace:"now"});
   const [result,setResult]=useState<ConsultationChoices|null>(null);
   const g=result?buildConsultationGuide(result):null;
@@ -24,10 +24,10 @@ export function ConsultationGuide({me,other,onCopied}:Props) {
   function setChoice<K extends keyof ConsultationChoices>(key:K,value:ConsultationChoices[K]) {
     setChoices(prev=>({...prev,[key]:value}));setResult(null);setCopyStatus("");setFallback("");
   }
-  return <section className="card guide-scene consultation-guide">
+  return <section id="consultation" className="card guide-scene consultation-guide">
     <p className="eyebrow">実践編 01・恋愛と日常の会話</p>
     <h2>相談したいだけなのに、<br/>話がすれ違ってしまう。</h2>
-    <p>タイプの組み合わせだけで答えを決めるのではなく、実際の場面に合わせて一緒に試すルールをつくります。パートナー以外の関係でも使えます。</p>
+    <p>タイプの組み合わせだけで答えを決めるのではなく、実際の場面に合わせて一緒に試すルールをつくります。パートナー以外の関係でも使えます。上のプロフィール入力や診断は必要ありません。</p>
     <div className="consultation-fields">
       <label className="guide-field">相談するとき、本当は何をしてほしい？
         <select value={choices.request} onChange={e=>setChoice("request",e.target.value as ConsultationChoices["request"])}>
@@ -44,7 +44,7 @@ export function ConsultationGuide({me,other,onCopied}:Props) {
           {PACES.map(v=><option key={v.id} value={v.id}>{v.label}</option>)}
         </select>
       </label>
-      <button type="button" className="primary-btn guide-wide" onClick={()=>setResult({...choices})}>この場面の説明書を作る →</button>
+      <button type="button" className="primary-btn guide-wide" onClick={()=>{setResult({...choices});onGenerated();}}>この場面の説明書を作る →</button>
     </div>
     {g&&result&&<div className="consultation-result" aria-live="polite">
       <p className="eyebrow">ふたりで試す、相談のルール</p>
