@@ -43,3 +43,18 @@ test("advice is not treated as the same mismatch when the speaker actually wants
  assert.match(g.repair,/案を一緒に選びたい/);
  assert(!g.repair.includes("あとで聞きたい"));
 });
+
+test("direct consultation link works without a profile and uses separate consented events", () => {
+  const component=readFileSync(new URL("../src/components/ConsultationGuide.tsx",import.meta.url),"utf8");
+  const parent=readFileSync(new URL("../src/components/PersonalGuide.tsx",import.meta.url),"utf8");
+  const analytics=readFileSync(new URL("../src/lib/analytics.ts",import.meta.url),"utf8");
+  assert.match(parent,/href="#consultation"/);
+  assert.match(component,/id="consultation"/);
+  assert.match(component,/setResult\(\{\.\.\.choices\}\);onGenerated\(\)/);
+  assert.match(parent,/consent==="granted" && GA_ID && !consultationCounted\.current/);
+  assert.match(parent,/record\("consultation_guide_generate"\);\s*consultationCounted\.current=true/);
+  assert.match(parent,/onGenerated=\{recordConsultationGeneration\} onCopied=\{\(\)=>\{record\("personal_guide_copy"\);record\("consultation_guide_copy"\);\}\}/);
+  assert.match(component,/await navigator\.clipboard\.writeText\(text\);[^\n]+onCopied\(\)/);
+  assert.match(analytics,/\{ name: "consultation_guide_generate" \| "consultation_guide_copy" \}/);
+  assert.doesNotMatch(component,/\bfetch\(|localStorage|sessionStorage|\btrack\(/);
+});

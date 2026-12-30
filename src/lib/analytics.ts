@@ -34,6 +34,7 @@ export type ResultSection = (typeof RESULT_SECTIONS)[number];
 export type AnalyticsEvent =
   | { name: "worksheet_open" }
   | { name: "personal_guide_complete" | "personal_guide_copy" | "personal_guide_share" | "personal_guide_quiz_click" }
+  | { name: "consultation_guide_generate" | "consultation_guide_copy" }
   | { name: "mini_experience_complete" }
   | { name: "mini_experience_quiz_click" }
   | { name: "practice_workbook_open"; context: "result" | "type_guide" }

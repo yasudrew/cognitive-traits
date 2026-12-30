@@ -36,11 +36,18 @@ export function PersonalGuide() {
   const [copyStatus,setCopyStatus]=useState("");
   const [copyFallback,setCopyFallback]=useState("");
   const counted=useRef(false);
+  const consultationCounted=useRef(false);
   const resultRef=useRef<HTMLElement>(null);
   const consent=useConsent();
-  const record=(name:"personal_guide_complete"|"personal_guide_copy"|"personal_guide_share"|"personal_guide_quiz_click")=>{
+  const record=(name:"personal_guide_complete"|"personal_guide_copy"|"personal_guide_share"|"personal_guide_quiz_click"|"consultation_guide_generate"|"consultation_guide_copy")=>{
     if(consent==="granted" && GA_ID) track({name});
   };
+  function recordConsultationGeneration() {
+    if(consent==="granted" && GA_ID && !consultationCounted.current){
+      record("consultation_guide_generate");
+      consultationCounted.current=true;
+    }
+  }
   function create() {
     if(!hasProfile(me) || (two && !hasProfile(other))) return;
     setResult({me,other:two?other:null});setCopyStatus("");setCopyFallback("");
@@ -60,6 +67,7 @@ export function PersonalGuide() {
       <h1>自分と相手の<br/>取扱説明書</h1>
       <p>覚え方、考え方、うれしい愛情表現。違いをきっかけに、学び方や伝え方を一緒に考えよう。</p>
       <p className="guide-small">診断を受けなくても作れます。各項目は任意で、結果は能力・適職・相性を判定するものではありません。</p>
+      <a href="#consultation" className="secondary-btn guide-wide">プロフィール不要：相談のすれ違いを解く実践編へ ↓</a>
     </header>
     <div className="guide-mode" role="group" aria-label="作る説明書">
       <button type="button" aria-pressed={!two} onClick={()=>{setTwo(false);setOther(EMPTY_PROFILE);setResult(null);setCopyFallback("");setCopyStatus("")}}>自分だけ</button>
@@ -80,7 +88,7 @@ export function PersonalGuide() {
       <button type="button" className="primary-btn guide-wide" onClick={()=>copy(result.other?pairGuideText(result.me,result.other):guideText(result.me,"わたしの取扱説明書"),"personal_guide_copy")}>説明書の文章をコピー</button>
       <p className="guide-small">コピーした文章には選んだ好みに応じた工夫が含まれます。二人分の場合は相手にも共有の同意を確認してください。</p></>}
     </section>
-    <ConsultationGuide me={result?.me} other={result?.other} onCopied={()=>record("personal_guide_copy")}/>
+    <ConsultationGuide me={result?.me} other={result?.other} onGenerated={recordConsultationGeneration} onCopied={()=>{record("personal_guide_copy");record("consultation_guide_copy");}}/>
     <section className="card guide-share"><h2>相手にも試してもらう</h2><p>あなたの入力や結果は含まれない共通のリンクをコピーします。離れた相手とはそれぞれ作って文章を見せ合えます。</p>
       <button type="button" className="secondary-btn guide-wide" onClick={()=>copy(new URL(GUIDE_PATH+"?utm_source=copy&utm_medium=share&utm_campaign=personal_guide",window.location.origin).toString(),"personal_guide_share")}>体験リンクをコピー</button>
       <p role="status" className="guide-small">{copyStatus}</p>{copyFallback&&<textarea aria-label="コピー用テキスト" readOnly value={copyFallback} rows={5}/>}
