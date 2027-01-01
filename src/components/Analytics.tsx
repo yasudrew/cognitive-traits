@@ -4,7 +4,7 @@ import Script from "next/script";
 import { Suspense, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useConsent } from "@/lib/consent";
-import { ADSENSE_CLIENT, GA_ID } from "@/lib/monetize-config";
+import { GA_ID } from "@/lib/monetize-config";
 import { INTERNAL_TRAFFIC_KEY, currentAnalyticsContext, type PageAnalyticsContext } from "@/lib/analytics";
 
 type AnalyticsWindow = Window & {
@@ -58,7 +58,7 @@ function PageAnalytics() {
   return null;
 }
 
-/** GA4 は同意後だけ読み込む。AdSense の既存動作は維持する。 */
+/** GA4 は同意後だけ読み込む。広告スクリプトを全ページで読み込まない。 */
 export function Analytics() {
   const consent = useConsent();
   return (
@@ -68,14 +68,6 @@ export function Analytics() {
           <Suspense fallback={null}><PageAnalytics /></Suspense>
           <Script id="ga" src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         </>
-      )}
-      {ADSENSE_CLIENT && (
-        <Script
-          id="adsense"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-        />
       )}
     </>
   );

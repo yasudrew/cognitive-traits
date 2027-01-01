@@ -112,6 +112,30 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      {lang === "ja" && (
+        <section className="home-section" aria-labelledby="reading-title">
+          <h2 id="reading-title" className="home-h2">覚え方・仕事の困りごとから読む</h2>
+          <p className="home-lead">診断を受ける前でも、日常で使える工夫を見つけられます。</p>
+          <div className="article-list">
+            {[
+              ["memory-style-comparison", "学び", "視覚優位・聴覚優位・言語優位の違い", "自分に合う覚え方を、翌日の記憶で比べる。"],
+              ["oral-instructions-memo", "仕事", "口頭の指示を忘れてしまうとき", "メモと確認を工夫する3つの方法。"],
+              ["fantasy-work", "仕事", "ファンタジータイプの仕事での活かし方", "職業名で決めつけず、強みが活きる場面を考える。"],
+            ].map(([slug, label, title, description]) => (
+              <Link className="type-link-card" key={slug} href={`/articles/${slug}`}>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 12, color: "var(--muted)" }}>{label}</div>
+                  <div style={{ fontSize: 16, fontWeight: 700 }}>{title}</div>
+                  <div style={{ fontSize: 14, color: "var(--sub)" }}>{description}</div>
+                </div>
+                <span aria-hidden style={{ color: "var(--muted)" }}>›</span>
+              </Link>
+            ))}
+          </div>
+          <p style={{ textAlign: "right", marginTop: 16 }}><Link className="text-link" href="/articles">読みものをすべて見る →</Link></p>
+        </section>
+      )}
+
       <section className="home-section">
         <h2 className="home-h2">{t.featuresTitle}</h2>
         <div className="feature-list">
