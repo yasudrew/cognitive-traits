@@ -18,3 +18,14 @@ export const stripLocale = (pathname: string): string => {
 };
 
 export const fill = (template: string, value: string | number): string => template.replace(/%[sd]/, String(value));
+
+
+// These sections intentionally have no English pages. Use a clearly labeled
+// English homepage link rather than constructing an unavailable translation.
+const JAPANESE_ONLY_SECTIONS = ["/articles", "/practice", "/practice-lab", "/personal-guide", "/sns"] as const;
+export function languageSwitch(lang: Lang, pathname: string): { lang: Lang; href: string; label: string } {
+  const base = stripLocale(pathname).replace(/\/+$/, "") || "/";
+  const other: Lang = lang === "ja" ? "en" : "ja";
+  const fallback = other === "en" && JAPANESE_ONLY_SECTIONS.some(path => base === path || base.startsWith(path + "/"));
+  return { lang: other, href: localePath(other, fallback ? "/" : base), label: fallback ? "English home" : other === "en" ? "English" : "日本語" };
+}
