@@ -148,7 +148,8 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/article
           <Recommendations typeId={a.typeId} />
         </div>
       )}
-      <AdSlot lang={lang} />
+      {/* Pilot only on the general-audience comparison article; school/parent guides remain ad-free. */}
+      {a.slug === "memory-style-comparison" && <AdSlot lang={lang} />}
 
       {related.length > 0 && (
         <section style={{ marginTop: 40 }}>

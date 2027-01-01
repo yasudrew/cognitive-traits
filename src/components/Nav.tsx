@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { UI } from "@/lib/content";
-import { localePath, stripLocale, type Lang } from "@/lib/i18n";
+import { languageSwitch, localePath, stripLocale, type Lang } from "@/lib/i18n";
 import { useLastResult } from "@/lib/last-result";
 
 export function Nav({ lang }: { lang: Lang }) {
@@ -14,7 +14,7 @@ export function Nav({ lang }: { lang: Lang }) {
   const lastResult = useLastResult();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  const otherLang: Lang = lang === "ja" ? "en" : "ja";
+  const switchLink = languageSwitch(lang, base);
   const is = (p: string) => base === p || base.startsWith(`${p}/`);
 
   return (
@@ -47,8 +47,8 @@ export function Nav({ lang }: { lang: Lang }) {
             {u.navResult}
           </Link>
         )}
-        <Link className="nav-link lang-switch" href={localePath(otherLang, ["/practice", "/practice-lab"].includes(base) ? "/" : base)} onClick={close} hrefLang={otherLang}>
-          {lang === "ja" ? "English" : "日本語"}
+        <Link className="nav-link lang-switch" href={switchLink.href} onClick={close} hrefLang={switchLink.lang}>
+          {switchLink.label}
         </Link>
       </div>
     </nav>
