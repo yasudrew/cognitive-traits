@@ -44,10 +44,13 @@ npm run deploy    # ビルドして Cloudflare にデプロイ（通常は GitHu
 |------|------|------|
 | `NEXT_PUBLIC_SITE_URL` | 本番URL | `https://cognitive-traits.vercel.app` |
 | `NEXT_PUBLIC_GA_ID` | GA4 の測定ID（G-…） | 計測・同意バナーを出さない |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense のパブリッシャーID（ca-pub-…） | AdSense のスクリプト・確認タグ・`ads.txt` を出さない |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense のパブリッシャーID（ca-pub-…） | 広告スクリプトは読み込まない（本番ドメインでは所有確認タグ・`ads.txt` のみ出力） |
+| `NEXT_PUBLIC_ADSENSE_SERVING_ENABLED` | 配信許可フラグ（`true` のみ） | 広告スクリプト・広告枠を出さない |
 | `NEXT_PUBLIC_ADSENSE_SLOT` | AdSense の広告ユニットID | 広告枠を出さない |
 | `NEXT_PUBLIC_AMAZON_TAG` | Amazonアソシエイトのトラッキングタグ | おすすめはタグなしリンク・PR表記なし |
 | `GOOGLE_SITE_VERIFICATION` | サーチコンソールの所有確認コード（HTMLタグの content の値） | 確認タグを出さない |
+
+AdSense 配信は、審査・支払い情報・対象地域の認定CMP設定の確認後に別途有効化する。配信前に自動広告設定、個人の結果・招待コードを含むページへの遷移時の外部スクリプトの残存、教室向けページでの広告除外、同意撤回時の挙動を確認する。確認タグ・ads.txt の設置だけでは広告配信は開始しない。
 
 GA4 は Consent Mode v2 で既定を拒否にしており、同意バナーで「同意する」を選んだときだけCookieを使う。
 

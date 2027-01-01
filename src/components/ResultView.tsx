@@ -15,7 +15,6 @@ import { TypeAccordion } from "./TypeAccordion";
 import { TypeArticleLinks } from "./TypeArticleLinks";
 import { TypeGuideView } from "./TypeGuideView";
 import { PracticeWorkbookCard } from "./PracticeWorkbookCard";
-import { AdSlot } from "./AdSlot";
 import { Recommendations } from "./Recommendations";
 import { GUIDE_LABELS } from "@/lib/guides";
 import { RESULT_SECTIONS } from "@/lib/analytics";
@@ -149,8 +148,6 @@ export function ResultView({ analysis, lang, shareUrl, inviteUrl, resultCode, ch
       </div>
 
       {lang === "ja" && <Recommendations typeId={top.id} />}
-
-      <AdSlot lang={lang} />
 
       <div id="details">
         <TypeAccordion rows={types} lang={lang} />
